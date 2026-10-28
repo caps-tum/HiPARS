@@ -7,12 +7,18 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "HiPARS_VS", "HiPARS_VS.vcxp
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Benchmark|x64 = Benchmark|x64
+		Benchmark|x86 = Benchmark|x86
 		Debug|x64 = Debug|x64
 		Debug|x86 = Debug|x86
 		Release|x64 = Release|x64
 		Release|x86 = Release|x86
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{FCB1D6F9-8806-4CE4-9543-47201BDDAE44}.Benchmark|x64.ActiveCfg = Benchmark|x64
+		{FCB1D6F9-8806-4CE4-9543-47201BDDAE44}.Benchmark|x64.Build.0 = Benchmark|x64
+		{FCB1D6F9-8806-4CE4-9543-47201BDDAE44}.Benchmark|x86.ActiveCfg = Benchmark|Win32
+		{FCB1D6F9-8806-4CE4-9543-47201BDDAE44}.Benchmark|x86.Build.0 = Benchmark|Win32
 		{FCB1D6F9-8806-4CE4-9543-47201BDDAE44}.Debug|x64.ActiveCfg = Debug|x64
 		{FCB1D6F9-8806-4CE4-9543-47201BDDAE44}.Debug|x64.Build.0 = Debug|x64
 		{FCB1D6F9-8806-4CE4-9543-47201BDDAE44}.Debug|x86.ActiveCfg = Debug|Win32

@@ -3,6 +3,9 @@
 #include <chrono>
 #include <random>
 #include <fstream>
+#include <omp.h>
+#include <chrono>
+#include <thread>
 #include "../include/sortParallel.hpp"
 #include "../include/config.hpp"
 
@@ -17,6 +20,7 @@ void test_sortParallel_random()
 {
     std::mt19937 rng(12345);
     Config::getInstance().readConfig("../../scripts/sortingConfig.cfg");
+    omp_set_num_threads(NUM_THREADS);
     std::string filename;
     std::vector<size_t> subSizes = {7,11,13,17,19,23,27,31,35,40,45,50,55,60};
     Eigen::Array<bool, Eigen::Dynamic, Eigen::Dynamic, Eigen::RowMajor> stateArrays[iterations];
@@ -135,7 +139,7 @@ void test_sortParallel_random()
             EigenArrayAccessor targetGeometryAccessor(targetGeometry);
             size_t firstBorder = (totalSize - subSize) / 2;
 
-            sleep(10);
+            std::this_thread::sleep_for(std::chrono::seconds(2));
             auto startTime = std::chrono::steady_clock::now();
             for(int iter = 0; iter < iterations; ++iter)
             {

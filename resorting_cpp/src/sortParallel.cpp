@@ -1769,6 +1769,8 @@ std::vector<std::tuple<ParallelMove,int,double>> moveSeveralRowsAndCols(ArrayAcc
                             *prevBitMasksPerInnerRowSet, targetIterCount, rowDimCompZone[1], benefitFractionToAlsoExecute);
                         logger->debug("Investigating {} rows for inner section at count {}", rowsToUseInner.size(), rowCount);
                         iterCount += usedIterations;
+
+//#if defined(__OPENMP) && (__OPENMP >= 201511)
                         #pragma omp taskloop
                         for(const auto& prevBitMask : rowsToUseInner)
                         {
@@ -1806,6 +1808,7 @@ std::vector<std::tuple<ParallelMove,int,double>> moveSeveralRowsAndCols(ArrayAcc
                             *prevBitMasksPerOuterRowSet, targetIterCount, rows, benefitFractionToAlsoExecute);
                         logger->debug("Investigating {} rows for outer section at count {}", rowsToUseOuter.size(), rowCount);
                         iterCount += usedIterations;
+
                         #pragma omp taskloop
                         for(const auto& prevBitMask : rowsToUseOuter)
                         {
